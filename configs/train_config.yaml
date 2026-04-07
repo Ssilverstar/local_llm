@@ -1,0 +1,62 @@
+# Text-to-SQL QLoRA Training Configuration
+
+# Model
+# 1순위: Gemma 4 E4B (WSL2/Linux에서 Unsloth 사용 시)
+# 2순위: Qwen3.5-4B (Windows native fallback 또는 비교 실험)
+model:
+  name: "google/gemma-4-E4B"
+  # name: "Qwen/Qwen3.5-4B"
+  max_seq_length: 2048
+  dtype: null                          # auto-detect
+  load_in_4bit: true
+
+# LoRA
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  bias: "none"
+  use_gradient_checkpointing: "unsloth"
+
+# Training
+training:
+  output_dir: "./models/gemma4-text2sql"
+  num_train_epochs: 3
+  per_device_train_batch_size: 2       # 16GB GPU
+  # per_device_train_batch_size: 4     # 24GB GPU (L4)
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  lr_scheduler_type: "cosine"
+  logging_steps: 10
+  save_steps: 200
+  save_total_limit: 3
+  fp16: false
+  bf16: true
+  optim: "adamw_8bit"
+  seed: 42
+  report_to: "none"
+
+# Dataset
+dataset:
+  name: "gretelai/synthetic_text_to_sql"
+  split: "train"
+  test_size: 0.05                      # 5% for validation
+  max_samples: null                    # null = use all, set number for quick test
+  sql_dialect: "mariadb"
+
+# Inference
+inference:
+  max_new_tokens: 512
+  temperature: 0.1
+  top_p: 0.95
+  repetition_penalty: 1.15

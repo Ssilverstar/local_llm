@@ -1,0 +1,49 @@
+# ===========================================
+# Text-to-SQL LLM Fine-Tuning Dependencies
+# ===========================================
+#
+# Installation guide:
+#
+# [WSL2 / Linux] (권장 — Gemma4 + Qwen3.5 모두 지원)
+#   pip install torch torchvision torchaudio  # or nightly for RTX 50-series
+#   pip install unsloth
+#   pip install -r requirements.txt
+#
+# [Windows Native] (Qwen3.5 only — Gemma4 requires Unsloth)
+#   pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+#   pip install triton-windows  # for Unsloth on Windows (optional)
+#   pip install -r requirements.txt
+#
+# [RTX 5080 / Blackwell sm_120 참고]
+#   PyTorch stable은 sm_120 미지원 → nightly cu128 필수
+# ===========================================
+
+# Core ML (PyTorch는 위 가이드대로 별도 설치)
+transformers>=4.46.0
+accelerate>=1.2.0
+datasets>=3.0.0
+
+# QLoRA / PEFT
+peft>=0.13.0
+bitsandbytes>=0.44.0
+trl>=0.12.0
+
+# Unsloth (WSL2/Linux에서 설치 — pip install unsloth)
+# unsloth은 triton 의존성이 있어 Linux/WSL2 권장
+
+# Data & Eval
+pandas>=2.2.0
+sqlparse>=0.5.0
+sqlglot>=25.0.0
+
+# MariaDB
+PyMySQL>=1.1.0
+
+# Inference
+sentencepiece>=0.2.0
+protobuf>=5.0.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.66.0
+huggingface-hub>=0.26.0
