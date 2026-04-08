@@ -1,0 +1,36 @@
+# Schema Fine-tuning (QLoRA) Configuration
+# Specific schema partial training for ecommerce domain
+
+model:
+  name: "Qwen/Qwen3.5-4B"
+  max_seq_length: 2048
+  load_in_4bit: true
+
+lora:
+  rank: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  bias: "none"
+  use_gradient_checkpointing: "unsloth"
+
+training:
+  output_dir: "./models/qwen35-ecommerce"
+  num_train_epochs: 5
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler_type: "cosine"
+  logging_steps: 5
+  save_steps: 50
+  save_total_limit: 2
+  fp16: false
+  bf16: true
+  optim: "adamw_8bit"
+  seed: 42
+  report_to: "none"
+
+schema:
+  path: "sample_schemas/ecommerce.sql"
+  languages: ["en", "ko"]

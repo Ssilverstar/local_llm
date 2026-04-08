@@ -191,6 +191,11 @@ cython_debug/
 # ML artifacts
 models/
 data/
+unsloth_compiled_cache/
+src/unsloth_compiled_cache/
+
+# Claude Code
+.claude/
 
 # Ruff stuff:
 .ruff_cache/

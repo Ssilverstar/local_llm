@@ -1,0 +1,25 @@
+models:
+  gemma4:
+    name: "google/gemma-4-E4B"
+    api_base: "http://localhost:8001/v1"
+    label: "Gemma4-E4B"
+  qwen35:
+    name: "Qwen/Qwen3.5-4B"
+    api_base: "http://localhost:8002/v1"
+    label: "Qwen3.5-4B"
+  qwen35_finetuned:
+    name: "ecommerce"
+    api_base: "http://localhost:8003/v1"
+    label: "Qwen3.5-4B-ecommerce"
+
+eval:
+  dataset: "gretelai/synthetic_text_to_sql"
+  max_samples: 200
+  max_tokens: 512
+  temperature: 0.1
+  top_p: 0.95
+  sql_dialect: "mariadb"
+
+output:
+  results_dir: "./results"
+  report_path: "./results/poc_report.md"

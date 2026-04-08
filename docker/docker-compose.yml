@@ -1,0 +1,34 @@
+services:
+  vllm-gemma4:
+    build:
+      context: ./vllm-gemma4
+      args:
+        HF_TOKEN: ${HF_TOKEN}
+    ports:
+      - "8001:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ${HF_HOME:-~/.cache/huggingface}:/root/.cache/huggingface
+    profiles: ["gemma4"]
+
+  vllm-qwen35:
+    build:
+      context: ./vllm-qwen35
+    ports:
+      - "8002:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ${HF_HOME:-~/.cache/huggingface}:/root/.cache/huggingface
+    profiles: ["qwen35"]
